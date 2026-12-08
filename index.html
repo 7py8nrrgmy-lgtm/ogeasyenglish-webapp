@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGEasyEnglish — Напоминания</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 20px;
+            font-family: 'Nunito', sans-serif;
+            background: var(--tg-theme-bg-color, #fff8fa);
+            color: var(--tg-theme-text-color, #39343a);
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #c87594;
+            text-shadow: 1px 2px 2px rgba(200, 117, 148, 0.18);
+        }
+        
+        
+        .subtitle {
+             font-family: 'Caveat', cursive;
+             font-size: 23px;
+             color: #a8798b;
+             margin-bottom: 12px;
+        }
+        
+        .reminder-image {
+            display: block;
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+        }
+
+        .picker {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 35px auto;
+        }
+
+        .wheel {
+            width: 85px;
+            height: 180px;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+            border-radius: 18px;
+            background: var(--tg-theme-secondary-bg-color, #f8edf1);
+        }
+
+        .wheel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .wheel-inner {
+            padding: 65px 0;
+        }
+
+        .wheel-item {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: center;
+            font-size: 25px;
+            opacity: 0.35;
+        }
+
+        .wheel-item.selected {
+            opacity: 1;
+            font-weight: 700;
+            color: var(--tg-theme-button-color, #d77c9c);
+        }
+
+        .colon {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            max-width: 280px;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            background: var(--tg-theme-button-color, #d77c9c);
+            color: var(--tg-theme-button-text-color, white);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #999);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Daily reminder</h1>
+
+    <div class="subtitle">
+        Выбери, когда присылать ежедневное задание
+    </div>
+    <img src="reminder.png" alt="Напоминание об учёбе" class="reminder-image">
+
+    <div class="picker">
+
+        <div>
+            <div class="wheel" id="hours">
+                <div class="wheel-inner" id="hoursList"></div>
+            </div>
+        </div>
+
+        <div class="colon">:</div>
+
+        <div>
+            <div class="wheel" id="minutes">
+                <div class="wheel-inner" id="minutesList"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="saveTime()">Сохранить время</button>
+
+    <div class="hint">
+        Ты сможешь изменить или отключить напоминания в любой момент 💗
+    </div>
+
+    
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    function createWheel(wheelId, listId, max) {
+        const wheel = document.getElementById(wheelId);
+        const list = document.getElementById(listId);
+
+        for (let i = 0; i < max; i++) {
+            const item = document.createElement("div");
+            item.className = "wheel-item";
+            item.textContent = String(i).padStart(2, "0");
+            list.appendChild(item);
+        }
+
+        wheel.addEventListener("scroll", () => {
+            updateSelection(wheel);
+        });
+
+        updateSelection(wheel);
+    }
+
+    function updateSelection(wheel) {
+        const items = wheel.querySelectorAll(".wheel-item");
+        const index = Math.round(wheel.scrollTop / 50);
+
+        items.forEach((item, i) => {
+            item.classList.toggle("selected", i === index);
+        });
+    }
+
+    function getSelected(wheelId) {
+        const wheel = document.getElementById(wheelId);
+        const index = Math.round(wheel.scrollTop / 50);
+
+        return String(index).padStart(2, "0");
+    }
+
+    function saveTime() {
+        const hours = getSelected("hours");
+        const minutes = getSelected("minutes");
+
+        const time = `${hours}:${minutes}`;
+
+        tg.sendData(time);
+    }
+
+    createWheel("hours", "hoursList", 24);
+    createWheel("minutes", "minutesList", 60);
+</script>
+
+    </script>
+
+</body>
+</html>
