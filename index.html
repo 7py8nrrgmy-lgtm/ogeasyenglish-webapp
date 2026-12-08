@@ -110,6 +110,14 @@
             cursor: pointer;
         }
 
+        .disable-button {
+            margin-top: 12px;
+            background: #f8edf1;
+            color: #a66b82;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
         .hint {
             margin-top: 20px;
             font-size: 13px;
@@ -146,6 +154,10 @@
     </div>
 
     <button onclick="saveTime()">Сохранить время</button>
+
+    <button class="disable-button" onclick="disableReminder()">
+        Отключить рассылку
+    </button>
 
     <div class="hint">
         Ты сможешь изменить или отключить напоминания в любой момент 💗
@@ -198,6 +210,10 @@
         const time = `${hours}:${minutes}`;
 
         tg.sendData(time);
+    }
+
+    function disableReminder() {
+        tg.sendData("disable");
     }
 
     createWheel("hours", "hoursList", 24);
