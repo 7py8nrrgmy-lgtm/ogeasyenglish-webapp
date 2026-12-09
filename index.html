@@ -20,17 +20,17 @@
             margin: 0;
             padding: 25px 20px;
             font-family: 'Nunito', sans-serif;
-            background: var(--tg-theme-bg-color, #fff8fa);
-            color: var(--tg-theme-text-color, #39343a);
+            background: #fcf1f5;
+            color: #673c50;
             text-align: center;
         }
         
         h1 {
-            font-family: 'Playfair Display', serif;
+            font-family: Georgia, serif;
             font-size: 30px;
             font-weight: 700;
             margin-bottom: 8px;
-            color: #c87594;
+            color: #a34d70;
             text-shadow: 1px 2px 2px rgba(200, 117, 148, 0.18);
         }
         
@@ -38,16 +38,18 @@
         .subtitle {
              font-family: 'Caveat', cursive;
              font-size: 23px;
-             color: #a8798b;
+             color: #986079;
              margin-bottom: 12px;
         }
         
         .reminder-image {
             display: block;
-            width: 180px;
-            height: 180px;
+            width: 220px;
+            height: 220px;
             object-fit: contain;
             margin: 0 auto 15px;
+            mix-blend-mode: multiply;
+            mask-image: radial-gradient(ellipse at center, #000 55%, transparent 76%);
         }
 
         .picker {
@@ -55,7 +57,7 @@
             justify-content: center;
             align-items: center;
             gap: 12px;
-            margin: 35px auto;
+            margin: 20px auto 28px;
         }
 
         .wheel {
@@ -65,7 +67,7 @@
             scroll-snap-type: y mandatory;
             scrollbar-width: none;
             border-radius: 18px;
-            background: var(--tg-theme-secondary-bg-color, #f8edf1);
+            background: #f3dce6;
         }
 
         .wheel::-webkit-scrollbar {
@@ -89,7 +91,7 @@
         .wheel-item.selected {
             opacity: 1;
             font-weight: 700;
-            color: var(--tg-theme-button-color, #d77c9c);
+            color: #a34d70;
         }
 
         .colon {
@@ -103,8 +105,8 @@
             padding: 15px;
             border: none;
             border-radius: 14px;
-            background: var(--tg-theme-button-color, #d77c9c);
-            color: var(--tg-theme-button-text-color, white);
+            background: #b65f82;
+            color: white;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
@@ -112,8 +114,8 @@
 
         .disable-button {
             margin-top: 12px;
-            background: #f8edf1;
-            color: #a66b82;
+            background: #f3dce6;
+            color: #914561;
             font-size: 14px;
             font-weight: 500;
         }
@@ -121,7 +123,7 @@
         .hint {
             margin-top: 20px;
             font-size: 13px;
-            color: var(--tg-theme-hint-color, #999);
+            color: #805d6d;
         }
     </style>
 </head>
@@ -160,7 +162,7 @@
     </button>
 
     <div class="hint">
-        Ты сможешь изменить или отключить напоминания в любой момент 💗
+        Ты сможешь изменить или отключить напоминания в любой момент.
     </div>
 
     
@@ -168,6 +170,8 @@
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
+    tg.setHeaderColor?.("#fcf1f5");
+    tg.setBackgroundColor?.("#fcf1f5");
 
     function createWheel(wheelId, listId, max) {
         const wheel = document.getElementById(wheelId);
@@ -219,8 +223,6 @@
     createWheel("hours", "hoursList", 24);
     createWheel("minutes", "minutesList", 60);
 </script>
-
-    </script>
 
 </body>
 </html>
